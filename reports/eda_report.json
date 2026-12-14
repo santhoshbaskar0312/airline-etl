@@ -1,0 +1,679 @@
+{
+    "airports": {
+        "dataset": "airports_geolocation.parquet",
+        "basic_summary": {
+            "rows": 364,
+            "columns": 7,
+            "data_types": {
+                "IATA_CODE": "string",
+                "AIRPORT": "string",
+                "CITY": "string",
+                "STATE": "string",
+                "COUNTRY": "string",
+                "LATITUDE": "float64",
+                "LONGITUDE": "float64"
+            },
+            "missing_values": {
+                "IATA_CODE": 0,
+                "AIRPORT": 0,
+                "CITY": 0,
+                "STATE": 0,
+                "COUNTRY": 0,
+                "LATITUDE": 0,
+                "LONGITUDE": 0
+            },
+            "duplicate_rows": 0,
+            "memory_usage_mib": 0.03644752502441406
+        },
+        "statistical_summary": {
+            "LATITUDE": {
+                "count": 364.0,
+                "mean": 38.81097,
+                "std": 8.757505089978665,
+                "min": -14.2781,
+                "25%": 33.672655,
+                "50%": 39.25193,
+                "75%": 43.11311,
+                "max": 71.28545
+            },
+            "LONGITUDE": {
+                "count": 364.0,
+                "mean": -96.80903302197801,
+                "std": 27.471653545095496,
+                "min": -176.64603,
+                "25%": -110.7885625,
+                "50%": -93.74314,
+                "75%": -82.5017925,
+                "max": 145.7333
+            }
+        },
+        "categorical_summary": {
+            "STATE": {
+                "TX": 26,
+                "CA": 26,
+                "FL": 20,
+                "AK": 19,
+                "NY": 15,
+                "MI": 15,
+                "CO": 10,
+                "IL": 10,
+                "WA": 9,
+                "NC": 9
+            },
+            "COUNTRY": {
+                "USA": 364
+            }
+        },
+        "validations": {
+            "unique_airport_codes": 364,
+            "duplicate_airport_codes": 0,
+            "invalid_airport_codes": 0,
+            "invalid_latitudes": 0,
+            "invalid_longitudes": 0
+        }
+    },
+    "weather": {
+        "dataset": "weather_meteo_by_airport.parquet",
+        "basic_summary": {
+            "rows": 132860,
+            "columns": 10,
+            "data_types": {
+                "time": "string",
+                "tavg": "float64",
+                "tmin": "float64",
+                "tmax": "float64",
+                "prcp": "float64",
+                "snow": "float64",
+                "wdir": "float64",
+                "wspd": "float64",
+                "pres": "float64",
+                "airport_id": "string"
+            },
+            "missing_values": {
+                "time": 0,
+                "tavg": 0,
+                "tmin": 0,
+                "tmax": 0,
+                "prcp": 0,
+                "snow": 0,
+                "wdir": 0,
+                "wspd": 0,
+                "pres": 0,
+                "airport_id": 0
+            },
+            "duplicate_rows": 0,
+            "memory_usage_mib": 11.783706665039062
+        },
+        "statistical_summary": {
+            "tavg": {
+                "count": 132860.0,
+                "mean": 14.04264112599729,
+                "std": 10.672859044335679,
+                "min": -39.1,
+                "25%": 6.3,
+                "50%": 15.4,
+                "75%": 22.5,
+                "max": 42.2
+            },
+            "tmin": {
+                "count": 132860.0,
+                "mean": 8.699832530483215,
+                "std": 10.680441465626558,
+                "min": -76.0,
+                "25%": 1.1,
+                "50%": 9.4,
+                "75%": 17.2,
+                "max": 37.2
+            },
+            "tmax": {
+                "count": 132860.0,
+                "mean": 19.617149254854734,
+                "std": 11.392223020329114,
+                "min": -35.0,
+                "25%": 11.7,
+                "50%": 21.2,
+                "75%": 28.9,
+                "max": 50.0
+            },
+            "prcp": {
+                "count": 132860.0,
+                "mean": 2.5206043956043955,
+                "std": 7.915754678700396,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 1.0,
+                "max": 571.5
+            },
+            "snow": {
+                "count": 132860.0,
+                "mean": 6.810130964925485,
+                "std": 50.93528321972082,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 1780.0
+            },
+            "wdir": {
+                "count": 132860.0,
+                "mean": 188.686041698028,
+                "std": 114.62909868638297,
+                "min": 0.0,
+                "25%": 79.0,
+                "50%": 197.0,
+                "75%": 297.0,
+                "max": 360.0
+            },
+            "wspd": {
+                "count": 132860.0,
+                "mean": 12.424555923528526,
+                "std": 6.211260661282634,
+                "min": 0.0,
+                "25%": 7.9,
+                "50%": 11.3,
+                "75%": 15.7,
+                "max": 78.3
+            },
+            "pres": {
+                "count": 132860.0,
+                "mean": 1015.6503676802649,
+                "std": 6.944598528379005,
+                "min": 964.3,
+                "25%": 1011.6,
+                "50%": 1015.4,
+                "75%": 1019.7,
+                "max": 1051.0
+            }
+        },
+        "categorical_summary": {
+            "airport_id": {
+                "ABE": 365,
+                "ABI": 365,
+                "ABQ": 365,
+                "ABR": 365,
+                "ABY": 365,
+                "ACK": 365,
+                "ACT": 365,
+                "ACV": 365,
+                "ACY": 365,
+                "ADK": 365
+            }
+        },
+        "validations": {
+            "earliest_date": "2023-01-01 00:00:00",
+            "latest_date": "2023-12-31 00:00:00",
+            "invalid_dates": 0,
+            "incorrect_year": 0,
+            "duplicate_airport_dates": 0,
+            "unmatched_airports": 0,
+            "invalid_min_max_temperature": 2,
+            "invalid_average_temperature": 358,
+            "negative_precipitation": 0,
+            "negative_snow": 0,
+            "negative_wind_speed": 0,
+            "invalid_wind_direction": 0
+        }
+    },
+    "cancelled": {
+        "dataset": "Cancelled_Diverted_2023.parquet",
+        "basic_summary": {
+            "rows": 104488,
+            "columns": 23,
+            "data_types": {
+                "FlightDate": "string",
+                "Day_Of_Week": "Int8",
+                "Airline": "string",
+                "Tail_Number": "string",
+                "Cancelled": "float64",
+                "Diverted": "float64",
+                "Dep_Airport": "string",
+                "Dep_CityName": "string",
+                "DepTime_label": "string",
+                "Dep_Delay": "float64",
+                "Dep_Delay_Tag": "Int8",
+                "Dep_Delay_Type": "string",
+                "Arr_Airport": "string",
+                "Arr_CityName": "string",
+                "Arr_Delay": "float64",
+                "Arr_Delay_Type": "string",
+                "Flight_Duration": "float64",
+                "Distance_type": "string",
+                "Delay_Carrier": "float64",
+                "Delay_Weather": "float64",
+                "Delay_NAS": "float64",
+                "Delay_Security": "float64",
+                "Delay_LastAircraft": "float64"
+            },
+            "missing_values": {
+                "FlightDate": 0,
+                "Day_Of_Week": 0,
+                "Airline": 0,
+                "Tail_Number": 0,
+                "Cancelled": 0,
+                "Diverted": 0,
+                "Dep_Airport": 0,
+                "Dep_CityName": 0,
+                "DepTime_label": 0,
+                "Dep_Delay": 0,
+                "Dep_Delay_Tag": 0,
+                "Dep_Delay_Type": 0,
+                "Arr_Airport": 0,
+                "Arr_CityName": 0,
+                "Arr_Delay": 0,
+                "Arr_Delay_Type": 0,
+                "Flight_Duration": 0,
+                "Distance_type": 0,
+                "Delay_Carrier": 0,
+                "Delay_Weather": 0,
+                "Delay_NAS": 0,
+                "Delay_Security": 0,
+                "Delay_LastAircraft": 0
+            },
+            "duplicate_rows": 945,
+            "memory_usage_mib": 28.967695236206055
+        },
+        "statistical_summary": {
+            "Day_Of_Week": {
+                "count": 104488.0,
+                "mean": 3.9673742439323174,
+                "std": 2.0218398951110883,
+                "min": 1.0,
+                "25%": 2.0,
+                "50%": 4.0,
+                "75%": 6.0,
+                "max": 7.0
+            },
+            "Cancelled": {
+                "count": 104488.0,
+                "mean": 0.8415894648189266,
+                "std": 0.36512725650208944,
+                "min": 0.0,
+                "25%": 1.0,
+                "50%": 1.0,
+                "75%": 1.0,
+                "max": 1.0
+            },
+            "Diverted": {
+                "count": 104488.0,
+                "mean": 0.15841053518107343,
+                "std": 0.36512725650208944,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 1.0
+            },
+            "Dep_Delay": {
+                "count": 104488.0,
+                "mean": 7.798847714570094,
+                "std": 49.621609945120234,
+                "min": -31.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 2414.0
+            },
+            "Dep_Delay_Tag": {
+                "count": 104488.0,
+                "mean": 0.09374282214225557,
+                "std": 0.291471985802623,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 1.0
+            },
+            "Arr_Delay": {
+                "count": 104488.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 0.0
+            },
+            "Flight_Duration": {
+                "count": 104488.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 0.0
+            },
+            "Delay_Carrier": {
+                "count": 104488.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 0.0
+            },
+            "Delay_Weather": {
+                "count": 104488.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 0.0
+            },
+            "Delay_NAS": {
+                "count": 104488.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 0.0
+            },
+            "Delay_Security": {
+                "count": 104488.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 0.0
+            },
+            "Delay_LastAircraft": {
+                "count": 104488.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 0.0
+            }
+        },
+        "categorical_summary": {
+            "Airline": {
+                "Southwest Airlines Co.": 17227,
+                "American Airlines Inc.": 12473,
+                "United Air Lines Inc.": 12180,
+                "Delta Air Lines Inc": 12055,
+                "Skywest Airlines Inc.": 10302,
+                "Republic Airways": 8785,
+                "JetBlue Airways": 6937,
+                "Spirit Air Lines": 5026,
+                "Endeavor Air": 4615,
+                "Frontier Airlines Inc.": 4083
+            },
+            "DepTime_label": {
+                "Afternoon": 37942,
+                "Evening": 32112,
+                "Morning": 31411,
+                "Night": 3023
+            },
+            "Distance_type": {
+                "Short Haul": 92276,
+                "Medium Haul": 11992,
+                "Long Haul": 220
+            },
+            "Dep_Delay_Type": {
+                "No Departure Delay": 96743,
+                "Hight Departure Delay": 3934,
+                "Low Departure Delay": 3811
+            },
+            "Arr_Delay_Type": {
+                "No Arrival Delay": 104488
+            }
+        },
+        "validations": {
+            "earliest_date": "2023-01-01 00:00:00",
+            "latest_date": "2023-12-31 00:00:00",
+            "invalid_dates": 0,
+            "incorrect_year": 0,
+            "unmatched_departure_airports": 0,
+            "unmatched_arrival_airports": 0,
+            "negative_departure_delays": 7719,
+            "negative_arrival_delays": 0,
+            "zero_flight_duration": 104488,
+            "negative_flight_duration": 0,
+            "extreme_departure_delays": 11,
+            "extreme_arrival_delays": 0,
+            "incorrect_day_of_week": 0,
+            "cancelled_flights": 87936,
+            "diverted_flights": 16552,
+            "invalid_cancelled_flags": 0,
+            "invalid_diverted_flags": 0,
+            "conflicting_status_flags": 0,
+            "neither_cancelled_nor_diverted": 0
+        }
+    },
+    "flights": {
+        "dataset": "US_flights_2023.parquet",
+        "basic_summary": {
+            "rows": 6743404,
+            "columns": 24,
+            "data_types": {
+                "FlightDate": "string",
+                "Day_Of_Week": "Int8",
+                "Airline": "string",
+                "Tail_Number": "string",
+                "Dep_Airport": "string",
+                "Dep_CityName": "string",
+                "DepTime_label": "string",
+                "Dep_Delay": "Int32",
+                "Dep_Delay_Tag": "Int8",
+                "Dep_Delay_Type": "string",
+                "Arr_Airport": "string",
+                "Arr_CityName": "string",
+                "Arr_Delay": "Int32",
+                "Arr_Delay_Type": "string",
+                "Flight_Duration": "Int32",
+                "Distance_type": "string",
+                "Delay_Carrier": "Int32",
+                "Delay_Weather": "Int32",
+                "Delay_NAS": "Int32",
+                "Delay_Security": "Int32",
+                "Delay_LastAircraft": "Int32",
+                "Manufacturer": "string",
+                "Model": "string",
+                "Aicraft_age": "Int16"
+            },
+            "missing_values": {
+                "FlightDate": 0,
+                "Day_Of_Week": 0,
+                "Airline": 0,
+                "Tail_Number": 0,
+                "Dep_Airport": 0,
+                "Dep_CityName": 0,
+                "DepTime_label": 0,
+                "Dep_Delay": 0,
+                "Dep_Delay_Tag": 0,
+                "Dep_Delay_Type": 0,
+                "Arr_Airport": 0,
+                "Arr_CityName": 0,
+                "Arr_Delay": 0,
+                "Arr_Delay_Type": 0,
+                "Flight_Duration": 0,
+                "Distance_type": 0,
+                "Delay_Carrier": 0,
+                "Delay_Weather": 0,
+                "Delay_NAS": 0,
+                "Delay_Security": 0,
+                "Delay_LastAircraft": 0,
+                "Manufacturer": 0,
+                "Model": 0,
+                "Aicraft_age": 0
+            },
+            "duplicate_rows": 31,
+            "memory_usage_mib": 1781.7108745574951
+        },
+        "statistical_summary": {
+            "Day_Of_Week": {
+                "count": 6743404.0,
+                "mean": 3.9827932599025657,
+                "std": 2.0017618158088797,
+                "min": 1.0,
+                "25%": 2.0,
+                "50%": 4.0,
+                "75%": 6.0,
+                "max": 7.0
+            },
+            "Dep_Delay": {
+                "count": 6743404.0,
+                "mean": 12.200986623373003,
+                "std": 55.07936114175981,
+                "min": -99.0,
+                "25%": -5.0,
+                "50%": -2.0,
+                "75%": 9.0,
+                "max": 4413.0
+            },
+            "Dep_Delay_Tag": {
+                "count": 6743404.0,
+                "mean": 0.3790013174355266,
+                "std": 0.4851384892170689,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 1.0,
+                "max": 1.0
+            },
+            "Arr_Delay": {
+                "count": 6743404.0,
+                "mean": 6.62715150983094,
+                "std": 57.07892145230853,
+                "min": -119.0,
+                "25%": -15.0,
+                "50%": -6.0,
+                "75%": 9.0,
+                "max": 4405.0
+            },
+            "Flight_Duration": {
+                "count": 6743404.0,
+                "mean": 140.29777854033364,
+                "std": 72.87215749288377,
+                "min": 0.0,
+                "25%": 87.0,
+                "50%": 124.0,
+                "75%": 171.0,
+                "max": 795.0
+            },
+            "Delay_Carrier": {
+                "count": 6743404.0,
+                "mean": 5.169803559152025,
+                "std": 36.45732361905641,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 3957.0
+            },
+            "Delay_Weather": {
+                "count": 6743404.0,
+                "mean": 0.7428504950912032,
+                "std": 14.353928078253158,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 1860.0
+            },
+            "Delay_NAS": {
+                "count": 6743404.0,
+                "mean": 2.566956984929273,
+                "std": 15.004842221861127,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 1708.0
+            },
+            "Delay_Security": {
+                "count": 6743404.0,
+                "mean": 0.030648764333265514,
+                "std": 1.628923071717806,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 1460.0
+            },
+            "Delay_LastAircraft": {
+                "count": 6743404.0,
+                "mean": 5.681107642371716,
+                "std": 30.446468918495825,
+                "min": 0.0,
+                "25%": 0.0,
+                "50%": 0.0,
+                "75%": 0.0,
+                "max": 3581.0
+            },
+            "Aicraft_age": {
+                "count": 6743404.0,
+                "mean": 13.48062640174013,
+                "std": 7.8914946682654605,
+                "min": 1.0,
+                "25%": 7.0,
+                "50%": 12.0,
+                "75%": 20.0,
+                "max": 57.0
+            }
+        },
+        "categorical_summary": {
+            "Airline": {
+                "Southwest Airlines Co.": 1421238,
+                "Delta Air Lines Inc": 972931,
+                "American Airlines Inc.": 928058,
+                "United Air Lines Inc.": 720032,
+                "Skywest Airlines Inc.": 664861,
+                "Republic Airways": 286490,
+                "JetBlue Airways": 267915,
+                "Spirit Air Lines": 258838,
+                "Alaska Airlines Inc.": 242643,
+                "American Eagle Airlines Inc.": 224695
+            },
+            "DepTime_label": {
+                "Morning": 2611567,
+                "Afternoon": 2363360,
+                "Evening": 1557318,
+                "Night": 211159
+            },
+            "Distance_type": {
+                "Short Haul >1500Mi": 5872159,
+                "Medium Haul <3000Mi": 857184,
+                "Long Haul <6000Mi": 14061
+            },
+            "Dep_Delay_Type": {
+                "Low <5min": 5409737,
+                "Medium >15min": 877998,
+                "Hight >60min": 455669
+            },
+            "Arr_Delay_Type": {
+                "Low <5min": 5403727,
+                "Medium >15min": 885990,
+                "Hight >60min": 453687
+            }
+        },
+        "validations": {
+            "earliest_date": "2023-01-01 00:00:00",
+            "latest_date": "2023-12-31 00:00:00",
+            "invalid_dates": 0,
+            "incorrect_year": 0,
+            "unmatched_departure_airports": 0,
+            "unmatched_arrival_airports": 0,
+            "negative_departure_delays": 3873058,
+            "negative_arrival_delays": 4146121,
+            "zero_flight_duration": 1,
+            "negative_flight_duration": 0,
+            "extreme_departure_delays": 531,
+            "extreme_arrival_delays": 537,
+            "incorrect_day_of_week": 0,
+            "minimum_aircraft_age": 1,
+            "maximum_aircraft_age": 57,
+            "negative_aircraft_age": 0
+        }
+    }
+}
