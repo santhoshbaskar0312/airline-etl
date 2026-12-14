@@ -1,13 +1,13 @@
 from pathlib import Path
 from time import perf_counter
-
+import logging
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 EXTRACTED_DIR = PROJECT_ROOT / "data" / "extracted"
-
+logger = logging.getLogger(__name__)
 
 FLIGHT_DTYPES = {
     "FlightDate": "string",
@@ -105,10 +105,10 @@ def convert_to_parquet(filename, dtypes):
     df.to_parquet(parquet_path, index=False)
     parquet_write_time = perf_counter() - start
 
-    print(f"Converted: {filename}")
-    print(f"Records: {len(df):,}")
-    print(f"CSV read time: {csv_read_time:.2f} seconds")
-    print(f"Parquet write time: {parquet_write_time:.2f} seconds")
+    logger.info(f"Converted: {filename}")
+    logger.info(f"Records: {len(df):,}")
+    logger.info(f"CSV read time: {csv_read_time:.2f} seconds")
+    logger.info(f"Parquet write time: {parquet_write_time:.2f} seconds")
 
     csv_size = csv_path.stat().st_size / (1024 ** 2)
     parquet_size = parquet_path.stat().st_size / (1024 ** 2)
@@ -119,9 +119,9 @@ def convert_to_parquet(filename, dtypes):
     pd.read_parquet(parquet_path)
     parquet_read_time = perf_counter() - start
 
-    print(f"CSV size: {csv_size:.2f} MiB")
-    print(f"Parquet size: {parquet_size:.2f} MiB")
-    print(f"Parquet read time: {parquet_read_time:.2f} seconds")
+    logger.info(f"CSV size: {csv_size:.2f} MiB")
+    logger.info(f"Parquet size: {parquet_size:.2f} MiB")
+    logger.info(f"Parquet read time: {parquet_read_time:.2f} seconds")
 
     return parquet_path
 
@@ -135,7 +135,7 @@ def extract_all():
 
     for filename, dtypes in datasets.items():
         convert_to_parquet(filename, dtypes)
-        print("-" * 50)
+        logger.info("-" * 50)
 
 if __name__ == "__main__":
     extract_all()

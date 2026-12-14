@@ -5,13 +5,25 @@ from .extract import EXTRACTED_DIR
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CLEAN_DIR = PROJECT_ROOT / "data" / "clean"
 REJECTED_DIR = PROJECT_ROOT / "data" / "rejected"
+LOG_DIR = PROJECT_ROOT / "logs"
+LOG_PATH = LOG_DIR / "pipeline.log"
 
 logger = logging.getLogger(__name__)
 
 def setup_logging():
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+
     logging.basicConfig(
         level=logging.INFO,
-        format="%(asctime)s | %(levelname)s | %(message)s"
+        format="%(asctime)s | %(levelname)s | %(message)s",
+        handlers=[
+            logging.StreamHandler(),
+            logging.FileHandler(
+                LOG_PATH,
+                mode="a",
+                encoding="utf-8"
+            )
+        ]
     )
 
 def remove_duplicates(df):
