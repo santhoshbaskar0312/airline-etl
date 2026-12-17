@@ -1,0 +1,122 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Airline Data Quality Report</title>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f6f9;
+                color: #243447;
+                margin: 40px;
+                line-height: 1.6;
+            }
+
+            h1 {
+                background: #17365d;
+                color: white;
+                padding: 25px;
+                border-radius: 8px;
+            }
+
+            h2 {
+                background: #dce6f1;
+                padding: 15px;
+                border-left: 5px solid #17365d;
+                margin-top: 35px;
+            }
+
+            h3 {
+                color: #24527a;
+                margin-bottom: 5px;
+            }
+
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                background: white;
+            }
+
+            th, td {
+                border: 1px solid #dddddd;
+                padding: 10px;
+                text-align: left;
+            }
+
+            th {
+                background: #17365d;
+                color: white;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Airline Data Quality Report</h1>
+
+        <p>2023 US Civil Flights ETL Project</p>
+
+        <p>
+            This report presents exploratory data analysis
+            and source data quality validation results.
+        </p>
+<h2>Executive Summary</h2>
+
+<table>
+    <tr>
+        <th>Quality Metric</th>
+        <th>Result</th>
+    </tr>
+    <tr>
+        <td>Original flight records</td>
+        <td>6,847,892</td>
+    </tr>
+    <tr>
+        <td>Duplicate flight records removed</td>
+        <td>976</td>
+    </tr>
+    <tr>
+        <td>Final curated flight records</td>
+        <td>6,846,916</td>
+    </tr>
+    <tr>
+        <td>Unmatched weather records after join</td>
+        <td>0</td>
+    </tr>
+    <tr>
+        <td>Inconsistent weather temperature records flagged</td>
+        <td>358</td>
+    </tr>
+    <tr>
+        <td>Automated tests</td>
+        <td>31 passed</td>
+    </tr>
+    <tr>
+        <td>Idempotency verification</td>
+        <td>Passed</td>
+    </tr>
+    <tr>
+        <td>January file excluded due to duplication</td>
+        <td>527,197 records</td>
+    </tr>
+</table>
+
+<h2>Data Quality Limitations</h2>
+
+<ul>
+    <li>Unique flight identifiers are unavailable.</li>
+    <li>Exact departure hours are unavailable.</li>
+    <li>Aircraft information is unavailable for
+        cancelled and diverted flights.</li>
+    <li>Weather measurements represent daily airport
+        conditions rather than exact flight conditions.</li>
+</ul>
+
+<h2>Detailed EDA Results</h2>
+
+        <h2>airports</h2><h3>Dataset</h3><p>airports_geolocation.parquet</p><h3>Basic Summary</h3><h3>Rows</h3><p>364</p><h3>Columns</h3><p>7</p><h3>Data Types</h3><h3>Iata Code</h3><p>string</p><h3>Airport</h3><p>string</p><h3>City</h3><p>string</p><h3>State</h3><p>string</p><h3>Country</h3><p>string</p><h3>Latitude</h3><p>float64</p><h3>Longitude</h3><p>float64</p><h3>Missing Values</h3><h3>Iata Code</h3><p>0</p><h3>Airport</h3><p>0</p><h3>City</h3><p>0</p><h3>State</h3><p>0</p><h3>Country</h3><p>0</p><h3>Latitude</h3><p>0</p><h3>Longitude</h3><p>0</p><h3>Duplicate Rows</h3><p>0</p><h3>Memory Usage Mib</h3><p>0.03644752502441406</p><h3>Statistical Summary</h3><h3>Latitude</h3><h3>Count</h3><p>364.0</p><h3>Mean</h3><p>38.81097</p><h3>Std</h3><p>8.757505089978665</p><h3>Min</h3><p>-14.2781</p><h3>25%</h3><p>33.672655</p><h3>50%</h3><p>39.25193</p><h3>75%</h3><p>43.11311</p><h3>Max</h3><p>71.28545</p><h3>Longitude</h3><h3>Count</h3><p>364.0</p><h3>Mean</h3><p>-96.80903302197801</p><h3>Std</h3><p>27.471653545095496</p><h3>Min</h3><p>-176.64603</p><h3>25%</h3><p>-110.7885625</p><h3>50%</h3><p>-93.74314</p><h3>75%</h3><p>-82.5017925</p><h3>Max</h3><p>145.7333</p><h3>Categorical Summary</h3><h3>State</h3><h3>Tx</h3><p>26</p><h3>Ca</h3><p>26</p><h3>Fl</h3><p>20</p><h3>Ak</h3><p>19</p><h3>Ny</h3><p>15</p><h3>Mi</h3><p>15</p><h3>Co</h3><p>10</p><h3>Il</h3><p>10</p><h3>Wa</h3><p>9</p><h3>Nc</h3><p>9</p><h3>Country</h3><h3>Usa</h3><p>364</p><h3>Validations</h3><h3>Unique Airport Codes</h3><p>364</p><h3>Duplicate Airport Codes</h3><p>0</p><h3>Invalid Airport Codes</h3><p>0</p><h3>Invalid Latitudes</h3><p>0</p><h3>Invalid Longitudes</h3><p>0</p><h2>weather</h2><h3>Dataset</h3><p>weather_meteo_by_airport.parquet</p><h3>Basic Summary</h3><h3>Rows</h3><p>132860</p><h3>Columns</h3><p>10</p><h3>Data Types</h3><h3>Time</h3><p>string</p><h3>Tavg</h3><p>float64</p><h3>Tmin</h3><p>float64</p><h3>Tmax</h3><p>float64</p><h3>Prcp</h3><p>float64</p><h3>Snow</h3><p>float64</p><h3>Wdir</h3><p>float64</p><h3>Wspd</h3><p>float64</p><h3>Pres</h3><p>float64</p><h3>Airport Id</h3><p>string</p><h3>Missing Values</h3><h3>Time</h3><p>0</p><h3>Tavg</h3><p>0</p><h3>Tmin</h3><p>0</p><h3>Tmax</h3><p>0</p><h3>Prcp</h3><p>0</p><h3>Snow</h3><p>0</p><h3>Wdir</h3><p>0</p><h3>Wspd</h3><p>0</p><h3>Pres</h3><p>0</p><h3>Airport Id</h3><p>0</p><h3>Duplicate Rows</h3><p>0</p><h3>Memory Usage Mib</h3><p>11.783706665039062</p><h3>Statistical Summary</h3><h3>Tavg</h3><h3>Count</h3><p>132860.0</p><h3>Mean</h3><p>14.04264112599729</p><h3>Std</h3><p>10.672859044335679</p><h3>Min</h3><p>-39.1</p><h3>25%</h3><p>6.3</p><h3>50%</h3><p>15.4</p><h3>75%</h3><p>22.5</p><h3>Max</h3><p>42.2</p><h3>Tmin</h3><h3>Count</h3><p>132860.0</p><h3>Mean</h3><p>8.699832530483215</p><h3>Std</h3><p>10.680441465626558</p><h3>Min</h3><p>-76.0</p><h3>25%</h3><p>1.1</p><h3>50%</h3><p>9.4</p><h3>75%</h3><p>17.2</p><h3>Max</h3><p>37.2</p><h3>Tmax</h3><h3>Count</h3><p>132860.0</p><h3>Mean</h3><p>19.617149254854734</p><h3>Std</h3><p>11.392223020329114</p><h3>Min</h3><p>-35.0</p><h3>25%</h3><p>11.7</p><h3>50%</h3><p>21.2</p><h3>75%</h3><p>28.9</p><h3>Max</h3><p>50.0</p><h3>Prcp</h3><h3>Count</h3><p>132860.0</p><h3>Mean</h3><p>2.5206043956043955</p><h3>Std</h3><p>7.915754678700396</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>1.0</p><h3>Max</h3><p>571.5</p><h3>Snow</h3><h3>Count</h3><p>132860.0</p><h3>Mean</h3><p>6.810130964925485</p><h3>Std</h3><p>50.93528321972082</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>1780.0</p><h3>Wdir</h3><h3>Count</h3><p>132860.0</p><h3>Mean</h3><p>188.686041698028</p><h3>Std</h3><p>114.62909868638297</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>79.0</p><h3>50%</h3><p>197.0</p><h3>75%</h3><p>297.0</p><h3>Max</h3><p>360.0</p><h3>Wspd</h3><h3>Count</h3><p>132860.0</p><h3>Mean</h3><p>12.424555923528526</p><h3>Std</h3><p>6.211260661282634</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>7.9</p><h3>50%</h3><p>11.3</p><h3>75%</h3><p>15.7</p><h3>Max</h3><p>78.3</p><h3>Pres</h3><h3>Count</h3><p>132860.0</p><h3>Mean</h3><p>1015.6503676802649</p><h3>Std</h3><p>6.944598528379005</p><h3>Min</h3><p>964.3</p><h3>25%</h3><p>1011.6</p><h3>50%</h3><p>1015.4</p><h3>75%</h3><p>1019.7</p><h3>Max</h3><p>1051.0</p><h3>Categorical Summary</h3><h3>Airport Id</h3><h3>Abe</h3><p>365</p><h3>Abi</h3><p>365</p><h3>Abq</h3><p>365</p><h3>Abr</h3><p>365</p><h3>Aby</h3><p>365</p><h3>Ack</h3><p>365</p><h3>Act</h3><p>365</p><h3>Acv</h3><p>365</p><h3>Acy</h3><p>365</p><h3>Adk</h3><p>365</p><h3>Validations</h3><h3>Earliest Date</h3><p>2023-01-01 00:00:00</p><h3>Latest Date</h3><p>2023-12-31 00:00:00</p><h3>Invalid Dates</h3><p>0</p><h3>Incorrect Year</h3><p>0</p><h3>Duplicate Airport Dates</h3><p>0</p><h3>Unmatched Airports</h3><p>0</p><h3>Invalid Min Max Temperature</h3><p>2</p><h3>Invalid Average Temperature</h3><p>358</p><h3>Negative Precipitation</h3><p>0</p><h3>Negative Snow</h3><p>0</p><h3>Negative Wind Speed</h3><p>0</p><h3>Invalid Wind Direction</h3><p>0</p><h2>cancelled</h2><h3>Dataset</h3><p>Cancelled_Diverted_2023.parquet</p><h3>Basic Summary</h3><h3>Rows</h3><p>104488</p><h3>Columns</h3><p>23</p><h3>Data Types</h3><h3>Flightdate</h3><p>string</p><h3>Day Of Week</h3><p>Int8</p><h3>Airline</h3><p>string</p><h3>Tail Number</h3><p>string</p><h3>Cancelled</h3><p>float64</p><h3>Diverted</h3><p>float64</p><h3>Dep Airport</h3><p>string</p><h3>Dep Cityname</h3><p>string</p><h3>Deptime Label</h3><p>string</p><h3>Dep Delay</h3><p>float64</p><h3>Dep Delay Tag</h3><p>Int8</p><h3>Dep Delay Type</h3><p>string</p><h3>Arr Airport</h3><p>string</p><h3>Arr Cityname</h3><p>string</p><h3>Arr Delay</h3><p>float64</p><h3>Arr Delay Type</h3><p>string</p><h3>Flight Duration</h3><p>float64</p><h3>Distance Type</h3><p>string</p><h3>Delay Carrier</h3><p>float64</p><h3>Delay Weather</h3><p>float64</p><h3>Delay Nas</h3><p>float64</p><h3>Delay Security</h3><p>float64</p><h3>Delay Lastaircraft</h3><p>float64</p><h3>Missing Values</h3><h3>Flightdate</h3><p>0</p><h3>Day Of Week</h3><p>0</p><h3>Airline</h3><p>0</p><h3>Tail Number</h3><p>0</p><h3>Cancelled</h3><p>0</p><h3>Diverted</h3><p>0</p><h3>Dep Airport</h3><p>0</p><h3>Dep Cityname</h3><p>0</p><h3>Deptime Label</h3><p>0</p><h3>Dep Delay</h3><p>0</p><h3>Dep Delay Tag</h3><p>0</p><h3>Dep Delay Type</h3><p>0</p><h3>Arr Airport</h3><p>0</p><h3>Arr Cityname</h3><p>0</p><h3>Arr Delay</h3><p>0</p><h3>Arr Delay Type</h3><p>0</p><h3>Flight Duration</h3><p>0</p><h3>Distance Type</h3><p>0</p><h3>Delay Carrier</h3><p>0</p><h3>Delay Weather</h3><p>0</p><h3>Delay Nas</h3><p>0</p><h3>Delay Security</h3><p>0</p><h3>Delay Lastaircraft</h3><p>0</p><h3>Duplicate Rows</h3><p>945</p><h3>Memory Usage Mib</h3><p>28.967695236206055</p><h3>Statistical Summary</h3><h3>Day Of Week</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>3.9673742439323174</p><h3>Std</h3><p>2.0218398951110883</p><h3>Min</h3><p>1.0</p><h3>25%</h3><p>2.0</p><h3>50%</h3><p>4.0</p><h3>75%</h3><p>6.0</p><h3>Max</h3><p>7.0</p><h3>Cancelled</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>0.8415894648189266</p><h3>Std</h3><p>0.36512725650208944</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>1.0</p><h3>50%</h3><p>1.0</p><h3>75%</h3><p>1.0</p><h3>Max</h3><p>1.0</p><h3>Diverted</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>0.15841053518107343</p><h3>Std</h3><p>0.36512725650208944</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>1.0</p><h3>Dep Delay</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>7.798847714570094</p><h3>Std</h3><p>49.621609945120234</p><h3>Min</h3><p>-31.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>2414.0</p><h3>Dep Delay Tag</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>0.09374282214225557</p><h3>Std</h3><p>0.291471985802623</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>1.0</p><h3>Arr Delay</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>0.0</p><h3>Std</h3><p>0.0</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>0.0</p><h3>Flight Duration</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>0.0</p><h3>Std</h3><p>0.0</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>0.0</p><h3>Delay Carrier</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>0.0</p><h3>Std</h3><p>0.0</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>0.0</p><h3>Delay Weather</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>0.0</p><h3>Std</h3><p>0.0</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>0.0</p><h3>Delay Nas</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>0.0</p><h3>Std</h3><p>0.0</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>0.0</p><h3>Delay Security</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>0.0</p><h3>Std</h3><p>0.0</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>0.0</p><h3>Delay Lastaircraft</h3><h3>Count</h3><p>104488.0</p><h3>Mean</h3><p>0.0</p><h3>Std</h3><p>0.0</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>0.0</p><h3>Categorical Summary</h3><h3>Airline</h3><h3>Southwest Airlines Co.</h3><p>17227</p><h3>American Airlines Inc.</h3><p>12473</p><h3>United Air Lines Inc.</h3><p>12180</p><h3>Delta Air Lines Inc</h3><p>12055</p><h3>Skywest Airlines Inc.</h3><p>10302</p><h3>Republic Airways</h3><p>8785</p><h3>Jetblue Airways</h3><p>6937</p><h3>Spirit Air Lines</h3><p>5026</p><h3>Endeavor Air</h3><p>4615</p><h3>Frontier Airlines Inc.</h3><p>4083</p><h3>Deptime Label</h3><h3>Afternoon</h3><p>37942</p><h3>Evening</h3><p>32112</p><h3>Morning</h3><p>31411</p><h3>Night</h3><p>3023</p><h3>Distance Type</h3><h3>Short Haul</h3><p>92276</p><h3>Medium Haul</h3><p>11992</p><h3>Long Haul</h3><p>220</p><h3>Dep Delay Type</h3><h3>No Departure Delay</h3><p>96743</p><h3>Hight Departure Delay</h3><p>3934</p><h3>Low Departure Delay</h3><p>3811</p><h3>Arr Delay Type</h3><h3>No Arrival Delay</h3><p>104488</p><h3>Validations</h3><h3>Earliest Date</h3><p>2023-01-01 00:00:00</p><h3>Latest Date</h3><p>2023-12-31 00:00:00</p><h3>Invalid Dates</h3><p>0</p><h3>Incorrect Year</h3><p>0</p><h3>Unmatched Departure Airports</h3><p>0</p><h3>Unmatched Arrival Airports</h3><p>0</p><h3>Negative Departure Delays</h3><p>7719</p><h3>Negative Arrival Delays</h3><p>0</p><h3>Zero Flight Duration</h3><p>104488</p><h3>Negative Flight Duration</h3><p>0</p><h3>Extreme Departure Delays</h3><p>11</p><h3>Extreme Arrival Delays</h3><p>0</p><h3>Incorrect Day Of Week</h3><p>0</p><h3>Cancelled Flights</h3><p>87936</p><h3>Diverted Flights</h3><p>16552</p><h3>Invalid Cancelled Flags</h3><p>0</p><h3>Invalid Diverted Flags</h3><p>0</p><h3>Conflicting Status Flags</h3><p>0</p><h3>Neither Cancelled Nor Diverted</h3><p>0</p><h2>flights</h2><h3>Dataset</h3><p>US_flights_2023.parquet</p><h3>Basic Summary</h3><h3>Rows</h3><p>6743404</p><h3>Columns</h3><p>24</p><h3>Data Types</h3><h3>Flightdate</h3><p>string</p><h3>Day Of Week</h3><p>Int8</p><h3>Airline</h3><p>string</p><h3>Tail Number</h3><p>string</p><h3>Dep Airport</h3><p>string</p><h3>Dep Cityname</h3><p>string</p><h3>Deptime Label</h3><p>string</p><h3>Dep Delay</h3><p>Int32</p><h3>Dep Delay Tag</h3><p>Int8</p><h3>Dep Delay Type</h3><p>string</p><h3>Arr Airport</h3><p>string</p><h3>Arr Cityname</h3><p>string</p><h3>Arr Delay</h3><p>Int32</p><h3>Arr Delay Type</h3><p>string</p><h3>Flight Duration</h3><p>Int32</p><h3>Distance Type</h3><p>string</p><h3>Delay Carrier</h3><p>Int32</p><h3>Delay Weather</h3><p>Int32</p><h3>Delay Nas</h3><p>Int32</p><h3>Delay Security</h3><p>Int32</p><h3>Delay Lastaircraft</h3><p>Int32</p><h3>Manufacturer</h3><p>string</p><h3>Model</h3><p>string</p><h3>Aicraft Age</h3><p>Int16</p><h3>Missing Values</h3><h3>Flightdate</h3><p>0</p><h3>Day Of Week</h3><p>0</p><h3>Airline</h3><p>0</p><h3>Tail Number</h3><p>0</p><h3>Dep Airport</h3><p>0</p><h3>Dep Cityname</h3><p>0</p><h3>Deptime Label</h3><p>0</p><h3>Dep Delay</h3><p>0</p><h3>Dep Delay Tag</h3><p>0</p><h3>Dep Delay Type</h3><p>0</p><h3>Arr Airport</h3><p>0</p><h3>Arr Cityname</h3><p>0</p><h3>Arr Delay</h3><p>0</p><h3>Arr Delay Type</h3><p>0</p><h3>Flight Duration</h3><p>0</p><h3>Distance Type</h3><p>0</p><h3>Delay Carrier</h3><p>0</p><h3>Delay Weather</h3><p>0</p><h3>Delay Nas</h3><p>0</p><h3>Delay Security</h3><p>0</p><h3>Delay Lastaircraft</h3><p>0</p><h3>Manufacturer</h3><p>0</p><h3>Model</h3><p>0</p><h3>Aicraft Age</h3><p>0</p><h3>Duplicate Rows</h3><p>31</p><h3>Memory Usage Mib</h3><p>1781.7108745574951</p><h3>Statistical Summary</h3><h3>Day Of Week</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>3.9827932599025657</p><h3>Std</h3><p>2.0017618158088797</p><h3>Min</h3><p>1.0</p><h3>25%</h3><p>2.0</p><h3>50%</h3><p>4.0</p><h3>75%</h3><p>6.0</p><h3>Max</h3><p>7.0</p><h3>Dep Delay</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>12.200986623373003</p><h3>Std</h3><p>55.07936114175981</p><h3>Min</h3><p>-99.0</p><h3>25%</h3><p>-5.0</p><h3>50%</h3><p>-2.0</p><h3>75%</h3><p>9.0</p><h3>Max</h3><p>4413.0</p><h3>Dep Delay Tag</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>0.3790013174355266</p><h3>Std</h3><p>0.4851384892170689</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>1.0</p><h3>Max</h3><p>1.0</p><h3>Arr Delay</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>6.62715150983094</p><h3>Std</h3><p>57.07892145230853</p><h3>Min</h3><p>-119.0</p><h3>25%</h3><p>-15.0</p><h3>50%</h3><p>-6.0</p><h3>75%</h3><p>9.0</p><h3>Max</h3><p>4405.0</p><h3>Flight Duration</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>140.29777854033364</p><h3>Std</h3><p>72.87215749288377</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>87.0</p><h3>50%</h3><p>124.0</p><h3>75%</h3><p>171.0</p><h3>Max</h3><p>795.0</p><h3>Delay Carrier</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>5.169803559152025</p><h3>Std</h3><p>36.45732361905641</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>3957.0</p><h3>Delay Weather</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>0.7428504950912032</p><h3>Std</h3><p>14.353928078253158</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>1860.0</p><h3>Delay Nas</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>2.566956984929273</p><h3>Std</h3><p>15.004842221861127</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>1708.0</p><h3>Delay Security</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>0.030648764333265514</p><h3>Std</h3><p>1.628923071717806</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>1460.0</p><h3>Delay Lastaircraft</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>5.681107642371716</p><h3>Std</h3><p>30.446468918495825</p><h3>Min</h3><p>0.0</p><h3>25%</h3><p>0.0</p><h3>50%</h3><p>0.0</p><h3>75%</h3><p>0.0</p><h3>Max</h3><p>3581.0</p><h3>Aicraft Age</h3><h3>Count</h3><p>6743404.0</p><h3>Mean</h3><p>13.48062640174013</p><h3>Std</h3><p>7.8914946682654605</p><h3>Min</h3><p>1.0</p><h3>25%</h3><p>7.0</p><h3>50%</h3><p>12.0</p><h3>75%</h3><p>20.0</p><h3>Max</h3><p>57.0</p><h3>Categorical Summary</h3><h3>Airline</h3><h3>Southwest Airlines Co.</h3><p>1421238</p><h3>Delta Air Lines Inc</h3><p>972931</p><h3>American Airlines Inc.</h3><p>928058</p><h3>United Air Lines Inc.</h3><p>720032</p><h3>Skywest Airlines Inc.</h3><p>664861</p><h3>Republic Airways</h3><p>286490</p><h3>Jetblue Airways</h3><p>267915</p><h3>Spirit Air Lines</h3><p>258838</p><h3>Alaska Airlines Inc.</h3><p>242643</p><h3>American Eagle Airlines Inc.</h3><p>224695</p><h3>Deptime Label</h3><h3>Morning</h3><p>2611567</p><h3>Afternoon</h3><p>2363360</p><h3>Evening</h3><p>1557318</p><h3>Night</h3><p>211159</p><h3>Distance Type</h3><h3>Short Haul &gt;1500Mi</h3><p>5872159</p><h3>Medium Haul &lt;3000Mi</h3><p>857184</p><h3>Long Haul &lt;6000Mi</h3><p>14061</p><h3>Dep Delay Type</h3><h3>Low &lt;5Min</h3><p>5409737</p><h3>Medium &gt;15Min</h3><p>877998</p><h3>Hight &gt;60Min</h3><p>455669</p><h3>Arr Delay Type</h3><h3>Low &lt;5Min</h3><p>5403727</p><h3>Medium &gt;15Min</h3><p>885990</p><h3>Hight &gt;60Min</h3><p>453687</p><h3>Validations</h3><h3>Earliest Date</h3><p>2023-01-01 00:00:00</p><h3>Latest Date</h3><p>2023-12-31 00:00:00</p><h3>Invalid Dates</h3><p>0</p><h3>Incorrect Year</h3><p>0</p><h3>Unmatched Departure Airports</h3><p>0</p><h3>Unmatched Arrival Airports</h3><p>0</p><h3>Negative Departure Delays</h3><p>3873058</p><h3>Negative Arrival Delays</h3><p>4146121</p><h3>Zero Flight Duration</h3><p>1</p><h3>Negative Flight Duration</h3><p>0</p><h3>Extreme Departure Delays</h3><p>531</p><h3>Extreme Arrival Delays</h3><p>537</p><h3>Incorrect Day Of Week</h3><p>0</p><h3>Minimum Aircraft Age</h3><p>1</p><h3>Maximum Aircraft Age</h3><p>57</p><h3>Negative Aircraft Age</h3><p>0</p>
+
+    </body>
+    </html>
+    
